@@ -1,0 +1,23 @@
+$kind: http-request
+name: check in today
+method: POST
+url: '{{base_url}}/habits/{{habit_id}}/checkin/'
+order: 2000
+headers:
+  - key: Content-Type
+    value: application/json
+body:
+  type: json
+  content: |-
+    {}
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test('201 Created', () => pm.response.to.have.status(201));
+      pm.test('first check-in starts a streak of 1', () => {
+        const body = pm.response.json();
+        pm.expect(String(body.habit_id)).to.eql(pm.collectionVariables.get('habit_id'));
+        pm.expect(body.current_streak).to.eql(1);
+        pm.expect(body.total_checkins).to.eql(1);
+      });

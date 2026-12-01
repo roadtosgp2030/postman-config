@@ -1,0 +1,6 @@
+$kind: collection
+name: Bookmarks API
+description: Save, list and delete bookmarks. Requests run in order and share `bookmark_id`.
+variables:
+  - key: bookmark_id
+    value: ''

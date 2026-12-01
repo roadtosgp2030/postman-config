@@ -1,0 +1,17 @@
+$kind: http-request
+name: expense summary
+method: GET
+url: '{{base_url}}/expenses/summary/'
+order: 3000
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test('200 OK', () => pm.response.to.have.status(200));
+      pm.test('summary has every category and counts the new expense', () => {
+        const body = pm.response.json();
+        pm.expect(body.by_category).to.have.all.keys('food', 'transport', 'bills', 'fun', 'other');
+        pm.expect(body.count).to.be.at.least(1);
+        pm.expect(parseFloat(body.by_category.food)).to.be.at.least(12.5);
+        pm.expect(parseFloat(body.total)).to.be.at.least(parseFloat(body.by_category.food));
+      });

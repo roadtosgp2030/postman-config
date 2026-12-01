@@ -1,0 +1,16 @@
+$kind: http-request
+name: get streak
+method: GET
+url: '{{base_url}}/habits/{{habit_id}}/streak/'
+order: 3000
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test('200 OK', () => pm.response.to.have.status(200));
+      pm.test('streak reflects the single check-in', () => {
+        const body = pm.response.json();
+        pm.expect(body).to.have.all.keys('habit_id', 'current_streak', 'longest_streak', 'total_checkins');
+        pm.expect(body.current_streak).to.eql(1);
+        pm.expect(body.longest_streak).to.eql(1);
+      });

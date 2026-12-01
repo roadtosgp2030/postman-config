@@ -1,0 +1,10 @@
+$kind: http-request
+name: delete bookmark
+method: DELETE
+url: '{{base_url}}/bookmarks/{{bookmark_id}}/'
+order: 3000
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test('204 No Content', () => pm.response.to.have.status(204));

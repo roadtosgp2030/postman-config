@@ -1,0 +1,18 @@
+$kind: http-request
+name: list open todos
+method: GET
+url: '{{base_url}}/todos/?done=false'
+order: 2000
+queryParams:
+  - key: done
+    value: 'false'
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test('200 OK', () => pm.response.to.have.status(200));
+      pm.test('contains the new todo and only open todos', () => {
+        const results = pm.response.json().results;
+        pm.expect(results.map(t => String(t.id))).to.include(pm.collectionVariables.get('todo_id'));
+        results.forEach(t => pm.expect(t.done).to.eql(false));
+      });

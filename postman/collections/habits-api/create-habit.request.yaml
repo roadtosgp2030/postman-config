@@ -1,0 +1,22 @@
+$kind: http-request
+name: create habit
+method: POST
+url: '{{base_url}}/habits/'
+order: 1000
+headers:
+  - key: Content-Type
+    value: application/json
+body:
+  type: json
+  content: |-
+    {
+      "name": "Read 10 pages"
+    }
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test('201 Created', () => pm.response.to.have.status(201));
+      const body = pm.response.json();
+      pm.test('habit is created', () => pm.expect(body.name).to.eql('Read 10 pages'));
+      pm.collectionVariables.set('habit_id', String(body.id));

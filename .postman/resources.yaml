@@ -2,4 +2,4 @@ workspace:
   id: "17adf925-a19e-4009-9675-bb17333cdc27"
 
 # Each entry here maps a local resource to one or more corresponding objects in Postman Cloud
-cloudResources: { collections: { ../postman/collections/reading-list-api: 35994912-39b0e329-79da-4ea8-90ee-a016a6a0189f }, environments: { ../postman/environments/local.environment.yaml: 35994912-6a120d10-67fc-401d-96f2-d757d1b67021 } }
+cloudResources: { collections: { ../postman/collections/reading-list-api: 35994912-39b0e329-79da-4ea8-90ee-a016a6a0189f, ../postman/collections/bookmarks-api: 35994912-3ba7d407-3aae-44ee-845b-edbcaa09ac78, ../postman/collections/expenses-api: 35994912-924ff2ce-ead9-4e35-bc2b-e9fa674b9d1c, ../postman/collections/habits-api: 35994912-ea6963ff-3552-4b3c-a940-381d7ae58010, ../postman/collections/quotes-api: 35994912-0efc6994-b0cd-466d-bf6b-7a6a13ebb64e, ../postman/collections/todos-api: 35994912-3bd492bd-83cb-4578-bfd8-074d27b32b71 }, environments: { ../postman/environments/local.environment.yaml: 35994912-6a120d10-67fc-401d-96f2-d757d1b67021 } }

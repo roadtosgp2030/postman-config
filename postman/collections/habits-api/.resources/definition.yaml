@@ -1,0 +1,6 @@
+$kind: collection
+name: Habits API
+description: Create a habit, check in and read its streak. Requests run in order and share `habit_id`.
+variables:
+  - key: habit_id
+    value: ''

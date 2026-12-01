@@ -1,0 +1,6 @@
+$kind: collection
+name: Quotes API
+description: Add, list and fetch random quotes. Requests run in order and share `quote_id`.
+variables:
+  - key: quote_id
+    value: ''

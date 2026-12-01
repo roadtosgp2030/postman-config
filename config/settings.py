@@ -38,6 +38,11 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
     'books',
+    'todos',
+    'quotes',
+    'expenses',
+    'habits',
+    'bookmarks',
 ]
 
 MIDDLEWARE = [

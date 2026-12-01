@@ -1,0 +1,29 @@
+$kind: http-request
+name: create expense
+method: POST
+url: '{{base_url}}/expenses/'
+order: 1000
+headers:
+  - key: Content-Type
+    value: application/json
+body:
+  type: json
+  content: |-
+    {
+      "description": "Pho",
+      "amount": 12.5,
+      "category": "food",
+      "spent_on": "2026-01-02"
+    }
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test('201 Created', () => pm.response.to.have.status(201));
+      const body = pm.response.json();
+      pm.test('amount is a 2-decimal string', () => {
+        pm.expect(body.amount).to.eql('12.50');
+        pm.expect(body.category).to.eql('food');
+        pm.expect(body.spent_on).to.eql('2026-01-02');
+      });
+      pm.collectionVariables.set('expense_id', String(body.id));

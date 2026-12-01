@@ -1,0 +1,27 @@
+$kind: http-request
+name: create bookmark
+method: POST
+url: '{{base_url}}/bookmarks/'
+order: 1000
+headers:
+  - key: Content-Type
+    value: application/json
+body:
+  type: json
+  content: |-
+    {
+      "url": "https://example.com/postman-{{$timestamp}}",
+      "title": "Postman CI bookmark",
+      "tag": "postman-ci"
+    }
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test('201 Created', () => pm.response.to.have.status(201));
+      const body = pm.response.json();
+      pm.test('bookmark is stored with a unique url', () => {
+        pm.expect(body.url).to.match(/^https:\/\/example\.com\/postman-\d+$/);
+        pm.expect(body.tag).to.eql('postman-ci');
+      });
+      pm.collectionVariables.set('bookmark_id', String(body.id));

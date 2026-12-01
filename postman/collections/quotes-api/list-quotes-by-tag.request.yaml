@@ -1,0 +1,18 @@
+$kind: http-request
+name: list quotes by tag
+method: GET
+url: '{{base_url}}/quotes/?tag=postman-ci'
+order: 2000
+queryParams:
+  - key: tag
+    value: postman-ci
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test('200 OK', () => pm.response.to.have.status(200));
+      pm.test('contains the new quote and only that tag', () => {
+        const results = pm.response.json().results;
+        pm.expect(results.map(q => String(q.id))).to.include(pm.collectionVariables.get('quote_id'));
+        results.forEach(q => pm.expect(q.tag).to.eql('postman-ci'));
+      });

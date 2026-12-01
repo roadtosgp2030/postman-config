@@ -1,0 +1,19 @@
+$kind: http-request
+name: list food expenses
+method: GET
+url: '{{base_url}}/expenses/?category=food'
+order: 2000
+queryParams:
+  - key: category
+    value: food
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test('200 OK', () => pm.response.to.have.status(200));
+      pm.test('contains the new expense and only food', () => {
+        const body = pm.response.json();
+        pm.expect(body.results.map(e => String(e.id))).to.include(pm.collectionVariables.get('expense_id'));
+        body.results.forEach(e => pm.expect(e.category).to.eql('food'));
+        pm.expect(parseFloat(body.total)).to.be.at.least(12.5);
+      });

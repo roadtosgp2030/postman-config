@@ -1,0 +1,27 @@
+$kind: http-request
+name: create todo
+method: POST
+url: '{{base_url}}/todos/'
+order: 1000
+headers:
+  - key: Content-Type
+    value: application/json
+body:
+  type: json
+  content: |-
+    {
+      "title": "Write Postman tests",
+      "priority": "high"
+    }
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test('201 Created', () => pm.response.to.have.status(201));
+      const body = pm.response.json();
+      pm.test('new todo is open with the requested priority', () => {
+        pm.expect(body.title).to.eql('Write Postman tests');
+        pm.expect(body.priority).to.eql('high');
+        pm.expect(body.done).to.eql(false);
+      });
+      pm.collectionVariables.set('todo_id', String(body.id));

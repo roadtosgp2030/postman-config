@@ -1,0 +1,6 @@
+$kind: collection
+name: Expenses API
+description: Record, list and summarise expenses. Requests run in order and share `expense_id`.
+variables:
+  - key: expense_id
+    value: ''

@@ -1,0 +1,6 @@
+$kind: collection
+name: Todos API
+description: Create, list and toggle todos. Requests run in order and share `todo_id`.
+variables:
+  - key: todo_id
+    value: ''

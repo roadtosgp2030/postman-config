@@ -1,0 +1,15 @@
+$kind: http-request
+name: toggle todo
+method: POST
+url: '{{base_url}}/todos/{{todo_id}}/toggle/'
+order: 3000
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test('200 OK', () => pm.response.to.have.status(200));
+      pm.test('todo is now done', () => {
+        const body = pm.response.json();
+        pm.expect(String(body.id)).to.eql(pm.collectionVariables.get('todo_id'));
+        pm.expect(body.done).to.eql(true);
+      });

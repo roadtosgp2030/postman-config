@@ -1,0 +1,27 @@
+$kind: http-request
+name: create quote
+method: POST
+url: '{{base_url}}/quotes/'
+order: 1000
+headers:
+  - key: Content-Type
+    value: application/json
+body:
+  type: json
+  content: |-
+    {
+      "text": "Automate the boring checks.",
+      "author": "Postman CI",
+      "tag": "postman-ci"
+    }
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test('201 Created', () => pm.response.to.have.status(201));
+      const body = pm.response.json();
+      pm.test('quote is stored with its tag', () => {
+        pm.expect(body.author).to.eql('Postman CI');
+        pm.expect(body.tag).to.eql('postman-ci');
+      });
+      pm.collectionVariables.set('quote_id', String(body.id));

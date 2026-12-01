@@ -37,14 +37,23 @@ jobs:
 
       - name: Lint Postman collection and environment
         run: |
-          postman collection lint postman/collections/reading-list-api -f error
+          postman collection lint postman/collections -f error
           postman environment lint postman/environments --fail-severity warning
 
-      - name: Run Postman collection
+      - name: Run Postman collections
         run: |
-          postman collection run postman/collections/reading-list-api \
-            -e postman/environments/local.environment.yaml \
-            --output postman-run
+          # Run every collection even if one fails, then fail the step at the end,
+          # so a single run reports all broken APIs instead of just the first.
+          failed=0
+          for dir in postman/collections/*/; do
+            name=$(basename "$dir")
+            echo "::group::$name"
+            postman collection run "postman/collections/$name" \
+              -e postman/environments/local.environment.yaml \
+              --output "postman-run/$name" || failed=1
+            echo "::endgroup::"
+          done
+          exit $failed
 
       - uses: actions/upload-artifact@v4
         if: always()
