@@ -1,0 +1,18 @@
+$kind: http-request
+name: list books by status
+method: GET
+url: '{{base_url}}/books/?status=want_to_read'
+order: 3000
+queryParams:
+  - key: status
+    value: want_to_read
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test('200 OK', () => pm.response.to.have.status(200));
+      pm.test('every result has the requested status', () => {
+        const results = pm.response.json().results;
+        pm.expect(results.length).to.be.above(0);
+        results.forEach(b => pm.expect(b.status).to.eql('want_to_read'));
+      });

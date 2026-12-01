@@ -1,0 +1,6 @@
+$kind: collection
+name: Reading List API
+description: Regression checks for the Django Reading List API. Requests run in order and share `book_id`.
+variables:
+  - key: book_id
+    value: ''

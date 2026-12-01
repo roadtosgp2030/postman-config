@@ -1,0 +1,15 @@
+$kind: http-request
+name: get book
+method: GET
+url: '{{base_url}}/books/{{book_id}}/'
+order: 4000
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test('200 OK', () => pm.response.to.have.status(200));
+      pm.test('returns the created book', () => {
+        const body = pm.response.json();
+        pm.expect(String(body.id)).to.eql(pm.collectionVariables.get('book_id'));
+        pm.expect(body.title).to.eql('Dune');
+      });

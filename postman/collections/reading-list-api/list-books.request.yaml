@@ -1,0 +1,15 @@
+$kind: http-request
+name: list books
+method: GET
+url: '{{base_url}}/books/'
+order: 2000
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test('200 OK', () => pm.response.to.have.status(200));
+      const body = pm.response.json();
+      pm.test('count matches results and includes the new book', () => {
+        pm.expect(body.count).to.eql(body.results.length);
+        pm.expect(body.results.map(b => String(b.id))).to.include(pm.collectionVariables.get('book_id'));
+      });

@@ -1,0 +1,28 @@
+$kind: http-request
+name: create book
+method: POST
+url: '{{base_url}}/books/'
+order: 1000
+headers:
+  - key: Content-Type
+    value: application/json
+body:
+  type: json
+  content: |-
+    {
+      "title": "Dune",
+      "author": "Frank Herbert",
+      "pages": 400
+    }
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test('201 Created', () => pm.response.to.have.status(201));
+      const body = pm.response.json();
+      pm.test('defaults to want_to_read with 0% progress', () => {
+        pm.expect(body.status).to.eql('want_to_read');
+        pm.expect(body.progress_percent).to.eql(0);
+        pm.expect(body.id).to.be.a('number');
+      });
+      pm.collectionVariables.set('book_id', String(body.id));
